@@ -1,12 +1,14 @@
-let Saves=[]
+let Saves=["email","python"]
 const inputEl=document.getElementById("input-el")
 const inputButton=document.getElementById("input-button")
+const ulEl=document.getElementById("ul-el")
 
-inputButton.addEventListemer("click", function() {
+
+inputButton.addEventListener("click", function() {
     Saves.push(inputEl.value)
     console.log(Saves)
+    
 })
-
 for (let i=0; i<Saves.length; i++) {
-    console.log(Saves[i])
+   ulEl.innerHTML+="<li>"+Saves[i]+"</li>"
 }

@@ -3,10 +3,9 @@ const inputEl=document.getElementById("input-el")
 const inputButton=document.getElementById("input-button")
 const ulEl=document.getElementById("ul-el")
 
-
 inputButton.addEventListener("click", function() {
     Saves.push(inputEl.value)
-    console.log(Saves)
+    inputEl.value=""
     renderSaves()
 })
 

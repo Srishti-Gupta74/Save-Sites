@@ -9,6 +9,9 @@ inputButton.addEventListener("click", function() {
     console.log(Saves)
     
 })
+
+let listItems=""
 for (let i=0; i<Saves.length; i++) {
-   ulEl.innerHTML+="<li>"+Saves[i]+"</li>"
+   listItems+="<li>"+Saves[i]+"</li>"
+   ulEl.innerHTML=listItems
 }

@@ -2,18 +2,18 @@ let Saves=[]
 const inputEl=document.getElementById("input-el")
 const inputButton=document.getElementById("input-button")
 const ulEl=document.getElementById("ul-el")
-let savesFromLocalStorage=JSON.parse(localStorage.getItem("Saves"))
+const savesFromLocalStorage=JSON.parse(localStorage.getItem("Saves"))
 
 if (savesFromLocalStorage) {
     Saves=savesFromLocalStorage
-    renderSaves()
+    renderSaves(Saves)
 }
 
 inputButton.addEventListener("click", function() {
     Saves.push(inputEl.value)
     inputEl.value=""
     localStorage.setItem("Saves",JSON.stringify(Saves)) 
-    renderSaves()
+    renderSaves(Saves)
 })
 
 // function renderSave() {
@@ -21,14 +21,22 @@ inputButton.addEventListener("click", function() {
 //     ulEl.innerHTML+=listItem
 // }
 
-function renderSaves() {
+function renderSaves(mySaves) {
     let listItems = ""
-    for (let i = 0; i < Saves.length; i++) {
+    for (let i = 0; i < mySaves.length; i++) {
         listItems += `<li>
-        <a target='_blank' href='${Saves[i]}'>${Saves[i]}
+        <a target='_blank' href='${mySaves[i]}'>${mySaves[i]}
         </a>
         </li>`
     }
     ulEl.innerHTML = listItems
 }
+
+const deleteButton=document.getElementById("delete-button")
+
+deleteButton.addEventListener("dblclick", function() {
+    localStorage.clear()
+    Saves=[]
+    renderSaves(Saves)
+})
 

@@ -40,3 +40,17 @@ deleteButton.addEventListener("dblclick", function() {
     renderSaves(Saves)
 })
 
+const tabButton=document.getElementById("tab-button")
+
+tabButton.addEventListener("click",function() {
+    // chrome.tabs.query({active: true, currentWindow: true}, function(tabs) {
+    //     let activeTab=tabs[0]
+    //     let activeTabId=activeTab.id
+    // });
+    chrome.tabs.query({active: true, currentWindow: true}, function(tabs) {
+ Saves.push(tabs[0].url)
+    localStorage.setItem("Saves",JSON.stringify(Saves))
+    renderSaves(Saves)
+    })
+   
+})
